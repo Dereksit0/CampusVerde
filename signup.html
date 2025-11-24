@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>CampusVerde - Registrarse</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="auth.js"></script>
+</head>
+<body class="signup-page">
+
+    <!-- Contenedor principal -->
+    <div class="signup-container">
+        <h1>Registrarse</h1>
+
+        <!-- Formulario de registro -->
+        <form id="signup-form">
+            <input type="text" id="signup-username" placeholder="Usuario" required /><br />
+            <input type="password" id="signup-password" placeholder="Contraseña" required /><br />
+            <button type="submit">Registrarse</button>
+        </form>
+
+        <!-- Mensaje dinámico -->
+        <p id="signup-message" style="color:red;"></p>
+
+        <!-- Link alternativo -->
+        <p>
+            ¿Ya tienes una cuenta?
+            <a href="index.html">Login</a>
+        </p>
+    </div>
+
+</body>
+</html>

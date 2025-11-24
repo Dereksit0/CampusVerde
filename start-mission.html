@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CampusVerde - Misiones</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #b7e779, #4caf50);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .mission-container {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            width: 450px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        .task-container {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            justify-content: flex-start;
+        }
+
+        .task-checkbox {
+            margin-right: 10px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 0;
+            width: 100%;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #388e3c;
+        }
+
+        .timer {
+            font-size: 1.5rem;
+            color: #2e7d32;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        #join-status {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: #388e3c;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor principal -->
+    <div class="mission-container">
+        <h2>Nueva Misión:</h2>
+
+        <!-- Sub-misiones dinámicas -->
+        <div id="sub-missions"></div>
+
+        <!-- Temporizador -->
+        <div id="timer" class="timer">
+            Intenta completar todas las sub‑misiones<br>
+            Dentro de 24 horas<br>
+            Sube una foto para reclamar 100XP
+        </div>
+
+        <!-- Botones -->
+        <button id="mission-button" onclick="joinMission()">Unirse a la misión</button>
+        <button id="complete-mission-button" onclick="completeMission()" style="display:none;">
+            Completar Misión
+        </button>
+
+        <!-- Estado -->
+        <div id="join-status"></div>
+    </div>
+
+    <!-- Script -->
+    <script>
+        const tasks = [
+            "Planta un árbol o planta nativa",
+            "Recoge 10 piezas de basura en un área natural",
+            "Construye un pequeño comedero para aves y cuélgalo afuera",
+            "Planta una flor que atraiga abejas o mariposas",
+            "Instala un refugio o una pequeña casita para mamíferos locales como erizos, conejos o ardillas",
+            "Deja un cuenco poco profundo con agua para aves y pequeños animales",
+            "Limpia un parque, bosque o ribera durante 30 minutos",
+            "Guarda semillas de frutas y plántalas",
+            "Dedica tiempo a documentar la flora y fauna local de tu zona",
+            "Pasa 20 minutos observando la fauna local",
+            "Elige alternativas ecológicas para productos cotidianos, como jabón biodegradable o papel reciclado",
+            "Evita usar pesticidas químicos durante un día",
+            "Recolecta agua de lluvia para regar plantas",
+            "Haz un boceto o fotografía 3 plantas silvestres diferentes",
+            "Comparte una publicación educativa sobre amenazas a la biodiversidad",
+            "Dona a un grupo de conservación de vida silvestre o biodiversidad",
+            "Haz voluntariado en línea para un proyecto de protección de la biodiversidad",
+            "Dedica 2 horas a respetar la naturaleza sin alterar los hábitats",
+            "Reporta la tala ilegal de árboles o el daño a la fauna si lo ves",
+            "Usa hoy una bolsa y un vaso reutilizables",
+            "Organiza un mini-evento de concienciación sobre biodiversidad",
+            "Apoya a agricultores orgánicos y locales",
+            "Apaga las luces que no uses y ahorra energía para los hábitats",
+            "Crea un mini-estanque para insectos y ranas en tu jardín",
+            "Reduce el uso de papel para salvar árboles",
+            "Apoya los esfuerzos de conservación de arrecifes de coral",
+            "Instala una casita para murciélagos en tu patio",
+            "Participa en proyectos de ciencia ciudadana que rastreen animales",
+            "Evita consumir especies en peligro o productos ilegales de fauna silvestre",
+            "Crea una campaña en redes sociales que promueva la biodiversidad local"
+        ];
+
+        let timer;
+
+        // Mostrar sub-misiones aleatorias
+        function showSubMissions() {
+            const subMissionsContainer = document.getElementById('sub-missions');
+            subMissionsContainer.innerHTML = "";
+
+            const randomTasks = [];
+            while (randomTasks.length < 3) {
+                const randomTask = tasks[Math.floor(Math.random() * tasks.length)];
+                if (!randomTasks.includes(randomTask)) {
+                    randomTasks.push(randomTask);
+                }
+            }
+
+            randomTasks.forEach(task => {
+                const taskContainer = document.createElement('div');
+                taskContainer.className = 'task-container';
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'task-checkbox';
+
+                const taskText = document.createElement('label');
+                taskText.textContent = task;
+
+                const photoInput = document.createElement('input');
+                photoInput.type = 'file';
+                photoInput.className = 'task-photo';
+                photoInput.accept = 'image/*';
+                photoInput.style.marginLeft = '10px';
+
+                taskContainer.appendChild(checkbox);
+                taskContainer.appendChild(taskText);
+                taskContainer.appendChild(photoInput);
+
+                subMissionsContainer.appendChild(taskContainer);
+            });
+        }
+
+        // Temporizador de 24 horas
+        function startTimer() {
+            let timeLeft = 24 * 60 * 60;
+            timer = setInterval(() => {
+                const hours = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+                const minutes = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+                const seconds = String(timeLeft % 60).padStart(2, '0');
+
+                document.getElementById('timer').textContent =
+                    `Tiempo restante: ${hours}:${minutes}:${seconds}`;
+
+                timeLeft--;
+
+                if (timeLeft < 0) {
+                    clearInterval(timer);
+                    alert('¡El tiempo de la misión ha terminado!');
+                }
+            }, 1000);
+        }
+
+        // Unirse a la misión
+        function joinMission() {
+            document.getElementById('mission-button').style.display = 'none';
+            document.getElementById('complete-mission-button').style.display = 'block';
+            document.getElementById('join-status').textContent = "¡Te has unido a la misión!";
+            showSubMissions();
+            startTimer();
+        }
+
+        function completeMission() {
+    const checkboxes = document.querySelectorAll('.task-checkbox');
+    const photos = document.querySelectorAll('.task-photo');
+    let uploads = JSON.parse(localStorage.getItem("uploads")) || [];
+
+    let completedTasks = 0;
+    const currentUser = sessionStorage.getItem("currentUser");
+
+    for (let i = 0; i < checkboxes.length; i++) {
+        const isChecked = checkboxes[i].checked;
+        const hasPhoto = photos[i].files.length > 0;
+
+        if (isChecked && hasPhoto) {
+            completedTasks++;
+
+            const file = photos[i].files[0];
+            const task = photos[i].previousElementSibling.textContent;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const upload = {
+                    username: currentUser,
+                    task: task,
+                    image: event.target.result
+                };
+                uploads.push(upload);
+                localStorage.setItem("uploads", JSON.stringify(uploads));
+            };
+            reader.readAsDataURL(file);
+        } else if (isChecked && !hasPhoto) {
+            alert("Por favor sube la imagen de todas las tareas completadas.");
+            return;
+        } else if (!isChecked && hasPhoto) {
+            alert("Por favor marca la tarea para la que subiste una foto.");
+            return;
+        }
+    }
+
+    finalizeMission(currentUser, completedTasks);
+}
+
+
+function finalizeMission(currentUser, completedTasks) {
+    // Calcular XP
+    let earnedXP = 0;
+    if (completedTasks === 1) earnedXP = 25;
+    else if (completedTasks === 2) earnedXP = 50;
+    else if (completedTasks >= 3) earnedXP = 100;
+
+    // Guardar progreso
+    let progress = JSON.parse(localStorage.getItem(currentUser + "_progress")) || { xp: 0, level: 1 };
+    progress.xp += earnedXP;
+    progress.level = Math.floor(progress.xp / 100) + 1;
+    localStorage.setItem(currentUser + "_progress", JSON.stringify(progress));
+
+    // Guardar XP total
+    let totalXP = parseInt(localStorage.getItem("totalXP")) || 0;
+    totalXP += earnedXP;
+    localStorage.setItem("totalXP", totalXP);
+
+    // Actualizar leaderboard
+    let leaderboard = JSON.parse(localStorage.getItem('leaderboard')) || [];
+    let user = leaderboard.find(u => u.username === currentUser);
+    if (!user) {
+        user = { username: currentUser, xp: 0, level: 1 };
+        leaderboard.push(user);
+    }
+    user.xp += earnedXP;
+    user.level = Math.floor(user.xp / 100) + 1;
+    localStorage.setItem('leaderboard', JSON.stringify(leaderboard));
+
+    // Redirigir con datos correctos
+    window.location.href = `success.html?completedTasks=${completedTasks}&earnedXP=${earnedXP}`;
+}
+
+    </script>
+
+</body>
+</html>

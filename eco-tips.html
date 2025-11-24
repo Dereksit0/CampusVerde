@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CampusVerde - Eco Tips</title>
+    <style>
+        body.eco-tips-page {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #56ab2f, #a8e063);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .tips-container {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 500px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #2e7d32;
+        }
+
+        #tip {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            color: #555;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #388e3c;
+        }
+
+        .button-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body class="eco-tips-page">
+
+    <!-- Contenedor principal -->
+    <div class="tips-container">
+        <h1>Eco Tip del Día</h1>
+        <div id="tip">Cargando tip...</div>
+
+        <!-- Botones -->
+        <button onclick="showRandomTip()">Mostrar otro tip</button><br><br>
+        <button onclick="location.href='welcome.html'">Regresar</button>
+    </div>
+
+    <!-- Script -->
+    <script>
+        const ecoTips = [
+            "Apaga las luces al salir de una habitación para ahorrar energía.",
+            "Usa una botella de agua reutilizable en lugar de comprar de plástico.",
+            "Planta árboles y flores nativas para apoyar la fauna local.",
+            "Composta tus restos de comida para reducir los desechos en vertederos.",
+            "Toma duchas más cortas para conservar agua.",
+            "Apoya marcas ecológicas y productos sostenibles.",
+            "Camina, usa bicicleta o comparte coche siempre que sea posible para reducir la contaminación.",
+            "Recicla correctamente papel, vidrio y metales.",
+            "Cambia a bombillas LED de bajo consumo.",
+            "Lleva tus propias bolsas al hacer compras para reducir el uso de plástico."
+        ];
+
+        function showRandomTip() {
+            const randomIndex = Math.floor(Math.random() * ecoTips.length);
+            document.getElementById('tip').textContent = ecoTips[randomIndex];
+        }
+
+        window.onload = showRandomTip;
+    </script>
+
+</body>
+</html>

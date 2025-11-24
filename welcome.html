@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CampusVerde - Bienvenido</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body class="welcome-page">
+
+    <!-- Página de bienvenida -->
+    <div class="welcome-container" id="welcome-page">
+        <h1>Bienvenido, 🌿</h1>
+        <p>Protege el medio ambiente, una misión a la vez!</p>
+
+        <div class="button-group">
+            <button onclick="location.href='start-mission.html'">Iniciar nueva misión</button><br>
+            <button onclick="window.location.href='track-progress.html'">Mi progreso</button>
+            <button onclick="window.location.href='leaderboard.html'">Tabla de clasificación</button>
+
+            <a href="view-uploads.html">
+                <button class="view-uploads-btn">Ver fotos subidas</button>
+            </a>
+
+            <button onclick="location.href='eco-tips.html'">Eco Tips</button><br>
+            <button id="logout-btn" onclick="logout()">Salir ╰┈➤</button>
+        </div>
+    </div>
+
+    <!-- Página de misión -->
+    <div class="page" id="mission-page" style="display: none;">
+        <h2>Misión en Progreso</h2>
+        <p id="mission-timer"></p>
+    </div>
+
+    <!-- Página de progreso -->
+    <div class="page" id="progress-page" style="display: none;">
+        <h2>Mi Progreso</h2>
+        <p>Nombre: <span id="user-name"></span></p>
+        <p>XP: <span id="user-xp"></span></p>
+        <progress id="xp-progress" max="100" value="0"></progress>
+    </div>
+
+    <!-- Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = sessionStorage.getItem('currentUser');
+            if (currentUser) {
+                const welcomeHeading = document.querySelector('.welcome-container h1');
+                welcomeHeading.innerHTML = `Welcome, ${currentUser}! 🌿`;
+                welcomeHeading.classList.add("fade-in");
+            } else {
+                location.href = "index.html";
+            }
+        });
+
+        function logout() {
+            sessionStorage.clear();
+            location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

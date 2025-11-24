@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>CampusVerde - Login</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="auth.js"></script>
+</head>
+<body class="login-page">
+
+    <!-- Contenedor principal -->
+    <div class="page-container">
+        <div class="login-container">
+            <h1>CampusVerde <span>🌿</span></h1>
+
+            <!-- Formulario de login -->
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Usuario" required /><br />
+                <input type="password" id="password" placeholder="Contraseña" required /><br />
+                <button type="submit">Entrar</button>
+            </form>
+
+            <!-- Mensaje de error dinámico -->
+            <p id="login-error" style="color:red;"></p>
+
+            <!-- Link alternativo -->
+            <p>
+                ¿Todavía no tienes una cuenta?
+                <a href="signup.html">Registrarse</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
